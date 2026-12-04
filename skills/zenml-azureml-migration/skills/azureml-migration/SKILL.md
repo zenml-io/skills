@@ -374,7 +374,7 @@ When there are multiple HIGH-severity flags, offer to draft a Slack message for 
 
 #### 5. Offer GitHub issue creation for real product gaps
 
-If the migration reveals a genuine feature gap in ZenML, offer to open an issue on `zenml-io/zenml`.
+If the migration reveals a genuine feature gap in ZenML, offer to open an issue on `zenml-io/zenml`. Show the user the exact drafted title and body first, remove proprietary pipeline, stack, project, or company details and any secrets, and wait for explicit approval; if `gh` is unavailable or the user prefers to review in the browser, hand them a prefilled `https://github.com/zenml-io/zenml/issues/new?title=...&body=...` link instead.
 
 #### 6. Suggest `/simplify`
 
@@ -445,3 +445,7 @@ Treat `if_else`, `do_while`, `parallel_for`, and `set_pipeline_controller_config
 ### ZenML documentation
 
 For topics beyond migration (stack setup, experiment tracking, deployment, authentication), query the ZenML docs at https://docs.zenml.io.
+
+## Reporting Skill or ZenML MCP Bugs
+
+Offer a prefilled GitHub issue draft only when this skill's ZenML syntax or mapping guidance contradicts the user's installed `zenml` version or docs, or when a ZenML MCP tool fails unexpectedly. Do not trigger on ordinary migration caveats or user environment errors. If `zenml_report_feedback` is available and exposes `target`, pass `target="skills"` for stale skill guidance (`zenml-io/skills`) or leave `"zenml"` for ZenML MCP bugs (`zenml-io/zenml`); otherwise build a prefilled `https://github.com/zenml-io/skills/issues/new?title=...&body=...` link directly and name `azureml-migration` in the draft. Show the exact drafted title and body first, strip secrets, server URLs, and proprietary pipeline or project names, and let the user decide whether to open and submit the public issue.

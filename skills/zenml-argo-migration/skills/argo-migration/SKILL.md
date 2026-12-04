@@ -368,7 +368,7 @@ I'm looking for advice on whether there is a better ZenML-native pattern or an u
 
 #### 5. Open GitHub issues for genuine feature gaps
 
-When the migration reveals a real missing feature in ZenML, offer to open a GitHub issue on `zenml-io/zenml` using `gh issue create`. Include the Argo pattern, why it matters, what workaround was attempted, and why the gap is broadly useful.
+When the migration reveals a real missing feature in ZenML, offer to open a GitHub issue on `zenml-io/zenml` using `gh issue create`. Include the Argo pattern, why it matters, what workaround was attempted, and why the gap is broadly useful. Show the user the exact drafted title and body first, remove proprietary pipeline, stack, project, or company details and any secrets, and wait for explicit approval; if `gh` is unavailable or the user prefers to review in the browser, hand them a prefilled `https://github.com/zenml-io/zenml/issues/new?title=...&body=...` link instead.
 
 #### 6. Run `/simplify` to clean up the migrated code
 
@@ -434,3 +434,7 @@ Argo can branch on task result states directly. ZenML control flow is much more 
 ### ZenML documentation
 
 For topics beyond migration (stack setup, experiment tracking, deployment, or orchestrator setup), query the ZenML docs at https://docs.zenml.io.
+
+## Reporting Skill or ZenML MCP Bugs
+
+Offer a prefilled GitHub issue draft only when this skill's ZenML syntax or mapping guidance contradicts the user's installed `zenml` version or docs, or when a ZenML MCP tool fails unexpectedly. Do not trigger on ordinary migration caveats or user environment errors. If `zenml_report_feedback` is available and exposes `target`, pass `target="skills"` for stale skill guidance (`zenml-io/skills`) or leave `"zenml"` for ZenML MCP bugs (`zenml-io/zenml`); otherwise build a prefilled `https://github.com/zenml-io/skills/issues/new?title=...&body=...` link directly and name `argo-migration` in the draft. Show the exact drafted title and body first, strip secrets, server URLs, and proprietary pipeline or project names, and let the user decide whether to open and submit the public issue.

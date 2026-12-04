@@ -351,3 +351,11 @@ Watch for these common redundancy patterns:
 ## Python Version Baseline
 
 Unless the user specifies otherwise, assume Python 3.12 as the minimum version for new projects. ZenML supports 3.9+, but new projects should use a modern Python version.
+
+## Reporting Skill or ZenML MCP Bugs
+
+Offer a prefilled GitHub issue draft only when this skill's ZenML guidance contradicts the user's installed `zenml` version or docs, or when a ZenML MCP tool fails unexpectedly or misleads you. Do not trigger on ordinary project scoping questions.
+
+- If `zenml_report_feedback` is available, check its schema for `target`: pass `target="skills"` for stale skill guidance (`zenml-io/skills`) and leave `"zenml"` for ZenML MCP bugs (`zenml-io/zenml`).
+- If `zenml_report_feedback` is unavailable or predates `target`, build a prefilled `https://github.com/zenml-io/skills/issues/new?title=...&body=...` link directly and name `scoping` in the title and body.
+- Neither sends anything automatically. Show the exact drafted title and body first, strip secrets, server URLs, and proprietary project, stack, or company details (describe them generically instead), and let the user decide whether to open and submit the public issue.
