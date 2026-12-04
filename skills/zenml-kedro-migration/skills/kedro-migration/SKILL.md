@@ -341,7 +341,7 @@ When there are HIGH-severity flags, offer to help the user ask the ZenML communi
 
 #### 5. Open GitHub issues for genuine product gaps
 
-When the migration reveals a real missing ZenML capability -- not merely a different design, but a genuine gap that multiple users would benefit from -- offer to open a GitHub issue on `zenml-io/zenml`.
+When the migration reveals a real missing ZenML capability -- not merely a different design, but a genuine gap that multiple users would benefit from -- offer to open a GitHub issue on `zenml-io/zenml`. Show the user the exact drafted title and body first, remove proprietary pipeline, stack, project, or company details and any secrets, and wait for explicit approval; if `gh` is unavailable or the user prefers to review in the browser, hand them a prefilled `https://github.com/zenml-io/zenml/issues/new?title=...&body=...` link instead.
 
 #### 6. Suggest `/simplify`
 
@@ -394,3 +394,7 @@ Kedro runners are not a direct code-level concept in ZenML. Translate them into 
 - [references/concept-map.md](references/concept-map.md) -- full Kedro -> ZenML concept map
 - [references/code-patterns.md](references/code-patterns.md) -- side-by-side translation examples
 - [references/gaps-and-flags.md](references/gaps-and-flags.md) -- must-flag patterns, behavioral differences, and decision tree
+
+## Reporting Skill or ZenML MCP Bugs
+
+Offer a prefilled GitHub issue draft only when this skill's ZenML syntax or mapping guidance contradicts the user's installed `zenml` version or docs, or when a ZenML MCP tool fails unexpectedly. Do not trigger on ordinary migration caveats or user environment errors. If `zenml_report_feedback` is available and exposes `target`, pass `target="skills"` for stale skill guidance (`zenml-io/skills`) or leave `"zenml"` for ZenML MCP bugs (`zenml-io/zenml`); otherwise build a prefilled `https://github.com/zenml-io/skills/issues/new?title=...&body=...` link directly and name `kedro-migration` in the draft. Show the exact drafted title and body first, strip secrets, server URLs, and proprietary pipeline or project names, and let the user decide whether to open and submit the public issue.
