@@ -329,7 +329,7 @@ I've implemented the workarounds above, but I'm wondering if there's a better ap
 
 #### 5. Open GitHub issues for genuine feature gaps
 
-When the migration reveals a real capability gap in ZenML, offer to open a GitHub issue on `zenml-io/zenml` using `gh issue create`.
+When the migration reveals a real capability gap in ZenML, offer to open a GitHub issue on `zenml-io/zenml` using `gh issue create`. Show the user the exact drafted title and body first, remove proprietary pipeline, stack, project, or company details and any secrets, and wait for explicit approval; if `gh` is unavailable or the user prefers to review in the browser, hand them a prefilled `https://github.com/zenml-io/zenml/issues/new?title=...&body=...` link instead.
 
 #### 6. Run `/simplify`
 
@@ -398,3 +398,7 @@ Flyte makes raw container execution and plugin-backed task contracts first-class
 ### ZenML documentation
 
 For topics beyond migration (stack setup, artifact handling, deployment, productionization), query the ZenML docs at https://docs.zenml.io.
+
+## Reporting Skill or ZenML MCP Bugs
+
+Offer a prefilled GitHub issue draft only when this skill's ZenML syntax or mapping guidance contradicts the user's installed `zenml` version or docs, or when a ZenML MCP tool fails unexpectedly. Do not trigger on ordinary migration caveats or user environment errors. If `zenml_report_feedback` is available and exposes `target`, pass `target="skills"` for stale skill guidance (`zenml-io/skills`) or leave `"zenml"` for ZenML MCP bugs (`zenml-io/zenml`); otherwise build a prefilled `https://github.com/zenml-io/skills/issues/new?title=...&body=...` link directly and name `flyte-migration` in the draft. Show the exact drafted title and body first, strip secrets, server URLs, and proprietary pipeline or project names, and let the user decide whether to open and submit the public issue.

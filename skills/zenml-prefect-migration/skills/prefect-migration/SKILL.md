@@ -331,7 +331,7 @@ I'm looking for advice on whether there's a better ZenML pattern, a feature I'm 
 
 #### 5. Offer GitHub issues for genuine feature gaps
 
-If the migration exposes a real ZenML capability gap — not just "works differently", but a reusable missing feature — offer to open an issue on `zenml-io/zenml`.
+If the migration exposes a real ZenML capability gap — not just "works differently", but a reusable missing feature — offer to open an issue on `zenml-io/zenml`. Show the user the exact drafted title and body first, remove proprietary pipeline, stack, project, or company details and any secrets, and wait for explicit approval; if `gh` is unavailable or the user prefers to review in the browser, hand them a prefilled `https://github.com/zenml-io/zenml/issues/new?title=...&body=...` link instead.
 
 #### 6. Suggest running `/simplify`
 
@@ -389,3 +389,7 @@ Prefect Deployments are batch-run configuration. ZenML pipeline deployments are 
 ### ZenML documentation
 
 For topics beyond migration, query the ZenML docs at https://docs.zenml.io.
+
+## Reporting Skill or ZenML MCP Bugs
+
+Offer a prefilled GitHub issue draft only when this skill's ZenML syntax or mapping guidance contradicts the user's installed `zenml` version or docs, or when a ZenML MCP tool fails unexpectedly. Do not trigger on ordinary migration caveats or user environment errors. If `zenml_report_feedback` is available and exposes `target`, pass `target="skills"` for stale skill guidance (`zenml-io/skills`) or leave `"zenml"` for ZenML MCP bugs (`zenml-io/zenml`); otherwise build a prefilled `https://github.com/zenml-io/skills/issues/new?title=...&body=...` link directly and name `prefect-migration` in the draft. Show the exact drafted title and body first, strip secrets, server URLs, and proprietary pipeline or project names, and let the user decide whether to open and submit the public issue.

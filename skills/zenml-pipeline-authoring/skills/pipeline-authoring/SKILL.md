@@ -682,3 +682,11 @@ When linking to docs in generated READMEs, **link to specific pages** rather tha
 - Service connectors (for cloud auth): `https://docs.zenml.io/how-to/infrastructure-deployment/auth-management`
 - Orchestrator-specific pages (e.g., Vertex AI, Kubernetes, SageMaker) — search docs for the specific orchestrator name
 - Encourage **service connectors** over manual credential management for cloud stacks
+
+## Reporting Skill or ZenML MCP Bugs
+
+Offer a prefilled GitHub issue draft only when this skill's ZenML API, CLI, or config guidance contradicts the user's installed `zenml` version or docs, or when a ZenML MCP tool fails unexpectedly or has a misleading schema. Do not trigger on ordinary user pipeline, stack, or environment errors.
+
+- If `zenml_report_feedback` is available, check its schema for `target`: pass `target="skills"` for stale skill guidance (`zenml-io/skills`) and leave `"zenml"` for ZenML MCP bugs (`zenml-io/zenml`).
+- If `zenml_report_feedback` is unavailable or predates `target`, build a prefilled `https://github.com/zenml-io/skills/issues/new?title=...&body=...` link directly and name `pipeline-authoring` in the title and body.
+- Neither sends anything automatically. Show the exact drafted title and body first, strip API keys, passwords, server URLs, and proprietary pipeline, stack, model, or project names (describe them generically instead), and let the user decide whether to open and submit the public issue.
